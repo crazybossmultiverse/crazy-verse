@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Verse</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at center, #3b1d5a, #060012);
+      color: white;
+    }
+    header {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #7cff00;
+      text-shadow: 0 0 15px #7cff00;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    .card {
+      background: rgba(0,0,0,0.5);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    .card h2 {
+      color: #ffd84d;
+      margin-top: 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #7cff00;
+      color: black;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #9dff3f;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CRAZY VERSE</h1>
+    <p>A collectible card universe full of chaos, power, and lore</p>
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>What is Crazy Verse?</h2>
+      <p>
+        Crazy Verse is a collectible card series set in a wild multiverse where
+        characters, items, and powers collide. Each pack contains 5 random cards
+        with different rarities.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Card Packs</h2>
+      <p>
+        Every Crazy Verse pack includes:
+      </p>
+      <ul>
+        <li>5 cardstock cards</li>
+        <li>Commons, Uncommons, and Rares</li>
+        <li>Random surprises in every pack</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Who Made This?</h2>
+      <p>
+        Crazy Verse is made by <strong>Multiverse Inc.</strong>, a creative group
+        building worlds, stories, and collectibles.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Coming Soon</h2>
+      <p>
+        More cards, characters, lore, and limited editions are coming soon.
+      </p>
+      <a class="btn" href="#">Follow the Chaos</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Multiverse Inc. | Crazy Verse
+  </footer>
+
+</body>
+</html>
