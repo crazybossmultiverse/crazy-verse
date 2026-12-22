@@ -40,6 +40,10 @@ Controls: WASD or arrow keys to drive, Space to brake, and E to interact.
 
 This is a real 3D WebGL2 prototype, not photorealistic. It does not include building collisions.
 
+## Single-file game
+
+Download `game.html` and open it directly in Chrome. It contains the game code, cars, and maps embedded, so no other files or server are required.
+
 ## Controls
 
 - WASD or arrow keys: drive
