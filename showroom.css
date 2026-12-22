@@ -1,0 +1,201 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #080b10;
+  color: #e8edf2;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#showroom {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+#sidebar {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 18px;
+  border-right: 1px solid #253142;
+  background: #0d1218;
+}
+
+#sidebar h1 {
+  margin: 0;
+  color: #7cff00;
+  font-size: 20px;
+}
+
+#status {
+  min-height: 32px;
+  margin: 0;
+  color: #9fb0c0;
+  font-size: 12px;
+}
+
+#sidebar label {
+  color: #9fb0c0;
+  font-size: 12px;
+}
+
+#file-input {
+  max-width: 100%;
+  color: #c7d0d8;
+  font-size: 12px;
+}
+
+#search {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111820;
+  color: #fff;
+}
+
+#car-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.car-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid #263241;
+  border-radius: 8px;
+  background: #111820;
+  color: #d7e0e8;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+}
+
+.car-item:hover {
+  border-color: #7cff00;
+}
+
+.car-item.selected {
+  border-color: #ffd84d;
+  background: #1d1a10;
+  color: #fff;
+}
+
+.car-item small {
+  color: #93a4b5;
+}
+
+#viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+#glcanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 12px 14px;
+  border: 1px solid rgba(124, 255, 0, 0.35);
+  border-radius: 12px;
+  background: rgba(8, 11, 16, 0.82);
+  pointer-events: none;
+}
+
+#hud strong {
+  display: block;
+  color: #ffd84d;
+  font-size: 16px;
+}
+
+#hud span {
+  display: block;
+  margin-top: 4px;
+  color: #c7d0d8;
+  font-size: 12px;
+}
+
+#controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+#controls button {
+  padding: 9px 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: rgba(13, 18, 24, 0.9);
+  color: #e8edf2;
+  cursor: pointer;
+}
+
+#controls button:hover {
+  border-color: #7cff00;
+}
+
+@media (max-width: 700px) {
+  #showroom {
+    flex-direction: column;
+  }
+
+  #sidebar {
+    width: 100%;
+    max-width: none;
+    height: 42vh;
+    border-right: 0;
+    border-bottom: 1px solid #253142;
+  }
+
+  #viewport {
+    flex: 1;
+  }
+
+  #car-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .car-item {
+    min-width: 180px;
+  }
+}
