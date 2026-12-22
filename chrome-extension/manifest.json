@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Crazy Verse: Open World",
+  "version": "1.0.0",
+  "description": "A dependency-free open-world driving prototype.",
+  "action": {
+    "default_title": "Play Crazy Verse"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
