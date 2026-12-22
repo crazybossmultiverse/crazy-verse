@@ -26,6 +26,20 @@ Open `http://localhost:8000` in a browser.
 
 Download `play.html` and open it directly in Chrome. It contains all CSS and JavaScript inline, so no server, Terminal, or module loading is required.
 
+## 3D open world
+
+Serve the repository with `python3 -m http.server 8000` and open `/openworld.html`, or open `openworld.html` directly and choose both GLB files in the pickers.
+
+- 15 city maps from `15_large_city_maps_one_world.glb`
+- 100 selectable player cars from `100_cars.glb`
+- 20 AI cars
+- Quests including “Stop the robbery”
+- No speed cap
+
+Controls: WASD or arrow keys to drive, Space to brake, and E to interact.
+
+This is a real 3D WebGL2 prototype, not photorealistic. It does not include building collisions.
+
 ## Controls
 
 - WASD or arrow keys: drive
@@ -36,5 +50,5 @@ Download `play.html` and open it directly in Chrome. It contains all CSS and Jav
 ## Test
 
 ```bash
-node --test world.test.mjs
+node --test world.test.mjs glb.test.mjs maps.test.mjs
 ```
