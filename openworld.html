@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Open World</title>
+    <link rel="stylesheet" href="openworld.css" />
+  </head>
+  <body>
+    <main id="openworld">
+      <aside id="sidebar">
+        <h1>3D Open World</h1>
+        <p id="status">Loading…</p>
+        <label for="cars-input">Cars GLB</label>
+        <input id="cars-input" type="file" accept=".glb,model/gltf-binary" />
+        <label for="maps-input">Maps GLB</label>
+        <input id="maps-input" type="file" accept=".glb,model/gltf-binary" />
+        <label for="map-select">Map</label>
+        <select id="map-select"></select>
+        <label for="player-car-select">Player car</label>
+        <select id="player-car-select"></select>
+        <h2>Quests</h2>
+        <div id="quest-list"></div>
+      </aside>
+
+      <section id="viewport">
+        <canvas id="glcanvas" aria-label="3D open world"></canvas>
+        <div id="hud">
+          <strong id="map-name">Loading…</strong>
+          <span id="quest-name"></span>
+          <span id="quest-distance"></span>
+          <span id="speed"></span>
+          <span id="score"></span>
+        </div>
+        <div id="controls">
+          <button id="interact" type="button">Interact (E)</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="glb.js"></script>
+    <script src="openworld.js"></script>
+  </body>
+</html>
