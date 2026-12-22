@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` in a browser.
 
+## Standalone / Chromebook
+
+Download `play.html` and open it directly in Chrome. It contains all CSS and JavaScript inline, so no server, Terminal, or module loading is required.
+
 ## Controls
 
 - WASD or arrow keys: drive
