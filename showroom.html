@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Car Showroom</title>
+    <link rel="stylesheet" href="showroom.css" />
+  </head>
+  <body>
+    <main id="showroom">
+      <aside id="sidebar">
+        <h1>3D Car Showroom</h1>
+        <p id="status">Loading…</p>
+        <label for="file-input">Load a GLB file</label>
+        <input id="file-input" type="file" accept=".glb,model/gltf-binary" />
+        <input id="search" type="search" placeholder="Search 100 cars" aria-label="Search cars" />
+        <div id="car-list"></div>
+      </aside>
+
+      <section id="viewport">
+        <canvas id="glcanvas" aria-label="3D car showroom"></canvas>
+        <div id="hud">
+          <strong id="selected-name">Loading cars…</strong>
+          <span id="selected-details"></span>
+        </div>
+        <div id="controls">
+          <button id="overview" type="button">Overview</button>
+          <button id="prev" type="button">Previous</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="glb.js"></script>
+    <script src="showroom.js"></script>
+  </body>
+</html>

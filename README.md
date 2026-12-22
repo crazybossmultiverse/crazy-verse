@@ -26,6 +26,17 @@ Open `http://localhost:8000` in a browser.
 
 Download `play.html` and open it directly in Chrome. It contains all CSS and JavaScript inline, so no server, Terminal, or module loading is required.
 
+## 3D showroom
+
+Serve the repository with `python3 -m http.server 8000` and open `/showroom.html`, or open `showroom.html` directly and choose `100_cars.glb` in the file picker.
+
+- Drag to orbit the camera
+- Scroll to zoom
+- Select cars from the list or use Previous and Next
+- Overview frames all 100 cars
+
+The showroom uses raw WebGL2 and the supplied GLB. It is real 3D geometry, but not photorealistic.
+
 ## Controls
 
 - WASD or arrow keys: drive
@@ -36,5 +47,5 @@ Download `play.html` and open it directly in Chrome. It contains all CSS and Jav
 ## Test
 
 ```bash
-node --test world.test.mjs
+node --test world.test.mjs glb.test.mjs
 ```

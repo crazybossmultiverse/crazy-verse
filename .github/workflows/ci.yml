@@ -17,12 +17,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run world logic tests
-        run: node --test world.test.mjs
+      - name: Run logic and GLB tests
+        run: node --test world.test.mjs glb.test.mjs
       - name: Check JavaScript syntax
         run: |
           node --check world.mjs
           node --check game.mjs
+          node --check glb.js
+          node --check showroom.js
       - name: Smoke test game server
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 &
@@ -31,3 +33,4 @@ jobs:
           sleep 1
           curl --fail --silent http://127.0.0.1:8000/ | grep -q 'Crazy Verse: Open World'
           curl --fail --silent http://127.0.0.1:8000/game.mjs | grep -q 'requestAnimationFrame'
+          curl --fail --silent http://127.0.0.1:8000/showroom.html | grep -q '3D Car Showroom'
