@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run world logic tests
+        run: node --test world.test.mjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check world.mjs
+          node --check game.mjs
+      - name: Smoke test game server
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill $server' EXIT
+          sleep 1
+          curl --fail --silent http://127.0.0.1:8000/ | grep -q 'Crazy Verse: Open World'
+          curl --fail --silent http://127.0.0.1:8000/game.mjs | grep -q 'requestAnimationFrame'
