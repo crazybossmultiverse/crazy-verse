@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crazy Verse: Open World</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game" aria-label="Open-world driving game"></canvas>
+
+      <section class="panel world-panel">
+        <label for="area-select">Open world</label>
+        <select id="area-select" aria-label="Choose an area"></select>
+        <div class="world-meta">
+          <strong id="area-name"></strong>
+          <span><span id="car-count"></span> AI cars</span>
+        </div>
+      </section>
+
+      <canvas id="minimap" width="180" height="180" aria-label="Area minimap"></canvas>
+
+      <section class="panel mission-panel">
+        <h2>Delivery mission</h2>
+        <div><span>Distance</span><strong id="mission-distance"></strong></div>
+        <div><span>Time</span><strong id="mission-time"></strong></div>
+        <div><span>Progress</span><strong id="mission-score"></strong></div>
+      </section>
+
+      <div class="panel speed-panel"><span id="speed"></span></div>
+      <div class="controls-hint">WASD / arrows to drive · Space to brake · R to reset</div>
+      <div id="toast" role="status"></div>
+
+      <div class="touch-controls" aria-label="Touch driving controls">
+        <button class="touch-forward" data-control="forward" aria-label="Accelerate">▲</button>
+        <button class="touch-brake" data-control="brake" aria-label="Brake">P</button>
+        <button class="touch-left" data-control="left" aria-label="Steer left">◀</button>
+        <button class="touch-backward" data-control="backward" aria-label="Reverse">▼</button>
+        <button class="touch-right" data-control="right" aria-label="Steer right">▶</button>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

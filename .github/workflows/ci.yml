@@ -23,6 +23,11 @@ jobs:
         run: |
           node --check world.mjs
           node --check game.mjs
+      - name: Check extension files
+        run: |
+          node --check chrome-extension/game.js
+          node --check chrome-extension/background.js
+          node -e "JSON.parse(require('fs').readFileSync('chrome-extension/manifest.json', 'utf8'))"
       - name: Smoke test game server
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 &

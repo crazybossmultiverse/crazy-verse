@@ -1,0 +1,244 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #060012;
+  color: #fff;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+#game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.panel {
+  position: absolute;
+  padding: 14px 16px;
+  border: 1px solid rgba(124, 255, 0, 0.35);
+  border-radius: 14px;
+  background: rgba(6, 0, 18, 0.78);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.world-panel {
+  top: 16px;
+  left: 16px;
+  min-width: 280px;
+  pointer-events: auto;
+}
+
+.world-panel label {
+  display: block;
+  margin-bottom: 8px;
+  color: #7cff00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.world-panel select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #3a4650;
+  border-radius: 8px;
+  background: #11151b;
+  color: #fff;
+}
+
+.world-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  color: #c7d0d8;
+  font-size: 13px;
+}
+
+.world-meta strong {
+  color: #ffd84d;
+}
+
+#minimap {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(124, 255, 0, 0.35);
+  border-radius: 14px;
+  background: rgba(6, 0, 18, 0.78);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mission-panel {
+  bottom: 16px;
+  left: 16px;
+  min-width: 250px;
+}
+
+.mission-panel h2 {
+  margin: 0 0 10px;
+  color: #ffd84d;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mission-panel div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 6px;
+  color: #c7d0d8;
+  font-size: 13px;
+}
+
+.mission-panel strong {
+  color: #fff;
+}
+
+.speed-panel {
+  right: 16px;
+  bottom: 16px;
+  min-width: 160px;
+  color: #7cff00;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.controls-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(6, 0, 18, 0.65);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#toast {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  padding: 10px 18px;
+  transform: translate(-50%, -20px);
+  border-radius: 999px;
+  background: #7cff00;
+  color: #060012;
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+#toast.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.touch-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 90px;
+  display: none;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 54px);
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.touch-controls button {
+  border: 1px solid rgba(124, 255, 0, 0.5);
+  border-radius: 12px;
+  background: rgba(6, 0, 18, 0.8);
+  color: #7cff00;
+  font-size: 20px;
+  font-weight: 800;
+  touch-action: none;
+}
+
+.touch-forward {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-brake {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.touch-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-backward {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.touch-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    display: grid;
+  }
+
+  .controls-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .world-panel {
+    min-width: 220px;
+  }
+
+  #minimap {
+    width: 130px;
+    height: 130px;
+  }
+
+  .mission-panel {
+    bottom: 80px;
+  }
+
+  .controls-hint {
+    display: none;
+  }
+}
